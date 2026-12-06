@@ -22,14 +22,20 @@ try:
     response = urllib.request.urlopen(url)
     job_data = json.loads(response.read().decode())
     job_list = job_data["data"]
-    display_job(job_list)
+    found_jobs=display_job(job_list)
+    if len(found_jobs)>0:
+        save_jobs=input("Would you like to save the jobs? (yes/no) ").lower()
+        if save_jobs == "yes":
+            with open('saved_jobs.json', 'w') as outfile:
+                json.dump(found_jobs, outfile, indent=4)
+            print("Jobs saved successfully!")
     play=True
     while play:
         choice = input("do you want to check again(yes/no): ").lower()
-        if choice =="no":
-            play = False
-            print("All system shutdown Good bye!")
-        else:
+        if choice =="yes":
             display_job(job_list)
+        else:
+            play = False
+            print("All system shutdown Good bye")
 except URLError:
     print("The server couldn't fulfill the request.")
